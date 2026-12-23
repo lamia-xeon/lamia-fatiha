@@ -1,28 +1,31 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #f7f4ee;
-  --surface: #fffdf9;
-  --ink: #1b1d21;
-  --muted: #5f636b;
-  --line: #ddd8ce;
-  --accent: #2c5bd4;
+  --bg: #f8fafc;
+  --tint: #e8f0f8;
+  --surface: #ffffff;
+  --ink: #17212e;
+  --muted: #526173;
+  --line: #d8e1ea;
+  --accent: #2b5f8e;
   --on-accent: #ffffff;
   color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --bg: #131417;
-  --surface: #1b1d22;
-  --ink: #f1eee7;
-  --muted: #a2a6ae;
-  --line: #30333a;
-  --accent: #82a6ff;
+  --bg: #0f141b;
+  --tint: #131c27;
+  --surface: #18212c;
+  --ink: #e9eef4;
+  --muted: #9dabba;
+  --line: #2a3644;
+  --accent: #8fbce6;
   --on-accent: #101216;
   color-scheme: dark;
 }
 
 @theme inline {
   --color-bg: var(--bg);
+  --color-tint: var(--tint);
   --color-surface: var(--surface);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
@@ -30,7 +33,6 @@
   --color-accent: var(--accent);
   --color-on-accent: var(--on-accent);
   --font-sans: var(--font-body), system-ui, sans-serif;
-  --font-display: var(--font-heading), Georgia, serif;
   --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
 }
 
@@ -43,13 +45,6 @@ body {
 }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-.grid-backdrop {
-  background-image:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 44px 44px;
-  mask-image: radial-gradient(ellipse at 70% 30%, #000 0%, transparent 70%);
-}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -59,3 +54,58 @@ body {
 .light-hidden { display: none; }
 :root[data-theme="dark"] .light-hidden { display: block; }
 :root[data-theme="dark"] .dark-hidden { display: none; }
+
+/* Frosted surface used by cards and the navigation bar */
+.glass {
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  border: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+  backdrop-filter: blur(16px);
+}
+.gradient-text {
+  background: linear-gradient(100deg, var(--ink) 20%, var(--accent) 45%, #6fa8d6 55%, var(--ink) 80%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 9s ease-in-out infinite alternate;
+}
+.blob {
+  position: absolute;
+  width: 34rem;
+  height: 34rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 30%, transparent), transparent 68%);
+  animation: drift 18s ease-in-out infinite alternate;
+}
+/* Perspective grid under the hero */
+.floor {
+  position: absolute;
+  inset: auto -50% 0;
+  height: 24rem;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--accent) 22%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 22%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+  transform: perspective(420px) rotateX(62deg);
+  transform-origin: bottom;
+  mask-image: linear-gradient(transparent, #000 90%);
+}
+.float { animation: float 5.5s ease-in-out infinite; }
+.marquee { animation: marquee 40s linear infinite; }
+
+/* Isometric stack of the PocketX modules */
+.stack3d { transform-style: preserve-3d; display: grid; gap: 0.5rem; }
+.stack3d li {
+  border: 1px solid var(--line);
+  border-radius: 0.375rem;
+  padding: 0.8rem 1.25rem;
+  background: linear-gradient(120deg, var(--surface), var(--tint));
+  transform: translateX(calc(var(--i) * 0.6rem)) translateZ(calc(var(--i) * 14px));
+  transition: transform 0.3s;
+}
+.stack3d li:hover { transform: translateX(calc(var(--i) * 0.6rem + 0.75rem)) translateZ(90px); }
+
+@keyframes shine { to { background-position: 100% 0; } }
+@keyframes drift { to { transform: translate(6rem, 4rem) scale(1.15); } }
+@keyframes float { 50% { translate: 0 -10px; } }
+@keyframes marquee { to { transform: translateX(-50%); } }

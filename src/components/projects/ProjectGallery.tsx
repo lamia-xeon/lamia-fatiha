@@ -4,7 +4,7 @@ export default function ProjectGallery({ title, images }: { title: string; image
       {images.map((src, i) => (
         <li key={src} className="shrink-0 snap-start">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={src} alt={`${title} screenshot ${i + 1}`} loading="lazy" className="h-[28rem] w-auto rounded-2xl border border-line" />
+          <img src={src} alt={`${title} screenshot ${i + 1}`} loading="lazy" className="h-[28rem] w-auto rounded-md border border-line" />
         </li>
       ))}
     </ul>

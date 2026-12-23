@@ -1,12 +1,12 @@
 import Reveal from "./Reveal";
 
-export default function Section({ id, index, label, title, children }: { id: string; index: string; label: string; title: string; children: React.ReactNode }) {
+export default function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-heading`} className="border-t border-line">
-      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-        <Reveal className="mb-12">
-          <p className="font-mono text-sm text-accent">{index} / {label}</p>
-          <h2 id={`${id}-heading`} className="mt-3 max-w-2xl font-display text-3xl leading-tight sm:text-5xl">{title}</h2>
+    <section id={id} aria-labelledby={`${id}-heading`} className="relative">
+      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+        <Reveal className="mb-10 flex items-center gap-5">
+          <h2 id={`${id}-heading`} className="text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
+          <span aria-hidden className="h-px flex-1 bg-gradient-to-r from-accent/50 to-transparent" />
         </Reveal>
         {children}
       </div>

@@ -1,20 +1,29 @@
 import Section from "@/components/ui/Section";
 import Reveal from "@/components/ui/Reveal";
+import Tilt from "@/components/ui/Tilt";
 import { profile } from "@/data/profile";
 
 export default function About() {
   return (
-    <Section id="about" index="01" label="About" title="I like seeing an app through, from first screen to release.">
-      <div className="grid gap-12 lg:grid-cols-[1.6fr_1fr]">
-        <Reveal className="space-y-5 text-lg text-muted">
-          {profile.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+    <Section id="about" title="About me">
+      <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
+        <Reveal>
+          <Tilt max={3} className="h-full">
+            <div className="glass h-full space-y-4 rounded-lg p-7 text-lg text-muted sm:p-10">
+              {profile.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            </div>
+          </Tilt>
         </Reveal>
-        <Reveal delay={0.1}>
-          <h3 className="font-mono text-sm">Focus</h3>
-          <ul className="mt-4 divide-y divide-line border-y border-line">
-            {profile.focus.map((item) => <li key={item} className="py-3">{item}</li>)}
-          </ul>
-        </Reveal>
+        <div className="grid content-start gap-3">
+          <h3 className="text-sm font-medium text-muted">Areas I work in</h3>
+          {profile.focus.map((item, i) => (
+            <Reveal key={item} delay={i * 0.07}>
+              <div className="glass flex items-center gap-4 rounded-md p-4 transition hover:translate-x-2 hover:border-accent">
+                <span aria-hidden className="size-2.5 rotate-45 bg-accent" /> {item}
+              </div>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </Section>
   );

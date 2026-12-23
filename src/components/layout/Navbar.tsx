@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion } from "motion/react";
 import { Menu, X } from "lucide-react";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import { navItems, profile } from "@/data/profile";
@@ -39,36 +40,38 @@ export default function Navbar() {
   }, [open]);
 
   const current = onHome ? active : pathname.startsWith("/projects") ? "projects" : "";
-  const links = navItems.map((item) => (
-    <li key={item.id}>
-      <Link
-        href={`/#${item.id}`}
-        onClick={() => setOpen(false)}
-        aria-current={current === item.id ? "true" : undefined}
-        className="block rounded-full px-3 py-2 text-sm text-muted transition hover:text-ink aria-[current]:text-accent"
-      >
-        {item.label}
-      </Link>
-    </li>
-  ));
+  const links = (pill: string) =>
+    navItems.map((item) => (
+      <li key={item.id}>
+        <Link
+          href={`/#${item.id}`}
+          onClick={() => setOpen(false)}
+          aria-current={current === item.id ? "true" : undefined}
+          className="relative block rounded-md px-3 py-2 text-sm text-muted transition hover:text-ink aria-[current]:text-accent"
+        >
+          {current === item.id && <motion.span layoutId={pill} className="absolute inset-0 rounded-md bg-accent/15" />}
+          <span className="relative">{item.label}</span>
+        </Link>
+      </li>
+    ));
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur">
-      <nav aria-label="Main" className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
-        <Link href="/#home" className="font-display text-xl font-semibold">
-          {profile.name}<span className="text-accent">.</span>
-        </Link>
-        <ul className="hidden lg:flex">{links}</ul>
-        <div className="flex items-center gap-2">
-          <ThemeToggle />
-          <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu" aria-label="Menu" className="grid size-10 cursor-pointer place-items-center rounded-full border border-line lg:hidden">
-            {open ? <X className="size-4" aria-hidden /> : <Menu className="size-4" aria-hidden />}
-          </button>
-        </div>
-      </nav>
-      {open && (
-        <ul id="mobile-menu" className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line px-5 py-3 lg:hidden">{links}</ul>
-      )}
+    <header className="sticky top-0 z-40 px-3 py-3 sm:px-5">
+      <div className="glass mx-auto max-w-6xl rounded-lg">
+        <nav aria-label="Main" className="flex h-14 items-center justify-between pl-5 pr-2">
+          <Link href="/#home" className="text-lg font-semibold">{profile.name}</Link>
+          <ul className="hidden lg:flex">{links("pill-desktop")}</ul>
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu" aria-label="Menu" className="grid size-10 cursor-pointer place-items-center rounded-md border border-line lg:hidden">
+              {open ? <X className="size-4" aria-hidden /> : <Menu className="size-4" aria-hidden />}
+            </button>
+          </div>
+        </nav>
+        {open && (
+          <ul id="mobile-menu" className="max-h-[calc(100dvh-6rem)] overflow-y-auto border-t border-line px-3 py-3 lg:hidden">{links("pill-mobile")}</ul>
+        )}
+      </div>
     </header>
   );
 }

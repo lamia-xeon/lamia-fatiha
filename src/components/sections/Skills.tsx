@@ -16,17 +16,17 @@ const icons: Record<string, React.ComponentType<{ className?: string }>> = {
 
 export default function Skills() {
   return (
-    <Section id="skills" index="04" label="Skills" title="The tools I work with.">
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <Section id="skills" title="Skills">
+      <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
         {skillGroups.map((group, i) => (
-          <Reveal key={group.title} delay={(i % 3) * 0.08}>
-            <div className="h-full rounded-2xl border border-line bg-surface p-6">
-              <h3 className="font-mono text-sm text-accent">{group.title}</h3>
+          <Reveal key={group.title} delay={(i % 3) * 0.05}>
+            <div className="glass h-full rounded-lg p-6 transition hover:-translate-y-2 hover:border-accent">
+              <h3 className="font-medium">{group.title}</h3>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {group.skills.map((skill) => {
                   const Icon = icons[skill] ?? Blocks;
                   return (
-                    <li key={skill} className="inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 text-sm transition hover:-translate-y-0.5 hover:border-accent">
+                    <li key={skill} className="inline-flex items-center gap-2 rounded-md border border-line px-3 py-1.5 text-sm transition hover:-translate-y-0.5 hover:border-accent">
                       <Icon className="size-4" aria-hidden /> {skill}
                     </li>
                   );

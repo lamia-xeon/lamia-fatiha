@@ -6,7 +6,7 @@ const styles = {
 };
 
 export default function Button({ href, variant = "primary", children }: { href: string; variant?: keyof typeof styles; children: React.ReactNode }) {
-  const className = `inline-flex items-center gap-2 rounded-full border px-6 py-3 text-sm font-medium transition hover:-translate-y-0.5 ${styles[variant]}`;
+  const className = `inline-flex items-center gap-2 rounded-md border px-6 py-3 text-sm font-medium transition hover:-translate-y-0.5 ${styles[variant]}`;
   return /^(https?:|mailto:|tel:)/.test(href) ? (
     <a href={href} className={className}>{children}</a>
   ) : (

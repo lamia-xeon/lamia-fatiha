@@ -6,13 +6,18 @@ export const profile = {
   phone: "+880 1787-294281",
   github: "https://github.com/lamia-xeon",
   linkedin: "https://www.linkedin.com/in/lamia-fatiha/",
-  heading: "Building thoughtful digital experiences.",
+  role: "Software Engineer · Mobile App Developer (React Native)",
   intro:
-    "I'm Lamia Fatiha, a Software Engineer focused on building reliable mobile and web applications. I enjoy turning complex problems into simple, meaningful experiences.",
+    "I develop and maintain mobile applications with React Native, Expo and TypeScript at Xeon Technology Limited. I'm also learning more about native Android development with Kotlin.",
+  facts: [
+    { label: "Current role", value: "Software Engineer, Xeon Technology Limited" },
+    { label: "Education", value: "B.Sc. in Computer Science and Engineering" },
+    { label: "Location", value: "Dhaka, Bangladesh" },
+  ],
   about: [
-    "I build mobile applications with React Native, Expo and TypeScript, and I maintain them once they are in people's hands. At Xeon Technology Limited that mostly means PocketX, an ERP app covering HR, sales, purchase, order and supply chain operations.",
-    "My work runs from the interface to the data: reusable UI components, GraphQL APIs with Apollo Client, role-based access and location-based features, then builds and Google Play releases.",
-    "Next on my list is going deeper into native Android development with Kotlin.",
+    "I work mainly on company mobile applications, including PocketX, an ERP app covering HR, sales, purchase, order and supply chain operations.",
+    "My work includes building reusable UI components, integrating GraphQL APIs with Apollo Client, adding role-based access and location-based features, and preparing releases for Google Play.",
+    "In my own time I have published learning games for children on Google Play.",
   ],
   focus: [
     "Mobile Application Development",
@@ -21,8 +26,6 @@ export const profile = {
     "Cross-platform Applications",
     "Android Development",
   ],
-  message:
-    "Building thoughtful digital experiences through engineering, curiosity and continuous learning.",
 };
 
 export const siteUrl =
@@ -35,6 +38,6 @@ export const navItems = [
   { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
   { id: "education", label: "Education" },
-  { id: "leadership", label: "Leadership" },
+  { id: "leadership", label: "Activities" },
   { id: "contact", label: "Contact" },
 ];
