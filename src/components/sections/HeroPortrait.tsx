@@ -10,7 +10,7 @@ const photo = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/images/profile/lamia-f
 // Badges sit on the edges and lower half so they never cover the face.
 const badges = [
   { label: "React Native", Icon: SiReact, position: "-left-3 top-[12%] sm:-left-10", depth: 80 },
-  { label: "TypeScript", Icon: SiTypescript, position: "-right-3 top-[54%] sm:-right-8", depth: 100 },
+  { label: "TypeScript", Icon: SiTypescript, position: "-right-2 top-[54%] sm:-right-2", depth: 50 },
   { label: "Expo", Icon: SiExpo, position: "-left-2 bottom-[14%] sm:-left-8", depth: 60 },
   { label: "Kotlin", Icon: SiKotlin, position: "right-6 -bottom-4", depth: 90 },
 ];
