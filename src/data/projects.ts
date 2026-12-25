@@ -5,11 +5,11 @@ const play = (id: string) => `https://play.google.com/store/apps/details?id=${id
 export const pocketx: Project = {
   slug: "pocketx",
   title: "PocketX ERP",
-  category: "Enterprise Mobile Application",
+  category: "Enterprise Application",
   platform: "Android",
   status: "Published on Google Play",
   summary:
-    "An ERP mobile application supporting business operations across HR, sales, purchase, orders and supply chain.",
+    "An ERP application supporting business operations across HR, sales, purchase, orders and supply chain.",
   highlights: ["Built from initial implementation to production release", "Still maintained and improved"],
   features: ["HR", "Sales", "Purchase", "Orders", "Supply Chain"],
   stack: ["React Native", "Expo", "TypeScript", "GraphQL", "Apollo Client"],
@@ -20,7 +20,7 @@ export const games: Project[] = [
   {
     slug: "think-and-learn",
     title: "Think & Learn",
-    category: "Educational Mobile Game",
+    category: "Educational Game",
     audience: "Children aged 5–12",
     platform: "Android",
     status: "Published on Google Play",
@@ -34,7 +34,7 @@ export const games: Project[] = [
   {
     slug: "count-and-learn",
     title: "Count & Learn",
-    category: "Educational Mobile Game",
+    category: "Educational Game",
     platform: "Android",
     status: "Published on Google Play",
     summary:
@@ -47,7 +47,7 @@ export const games: Project[] = [
   {
     slug: "pop-and-learn",
     title: "Pop & Learn",
-    category: "Educational Mobile Game",
+    category: "Educational Game",
     audience: "Children aged 3–7",
     platform: "Android",
     status: "Published on Google Play",

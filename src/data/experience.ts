@@ -12,7 +12,7 @@ export const experience = [
       "Worked on ERP modules including HR, sales, purchase, order and supply chain.",
       "Integrated GraphQL APIs, location-based services and role-based access control.",
       "Prepared application builds and handled Google Play releases.",
-      "Contributed to other company mobile applications.",
+      "Contributed to other company applications.",
       "Improved performance and maintainability through reusable components and efficient data handling.",
       "Assisted with maintenance, testing, bug fixing and production issue resolution.",
       "Collaborated with senior engineers, QA and support teams.",

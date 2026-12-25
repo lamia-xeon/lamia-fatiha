@@ -18,7 +18,7 @@ const places: [keyof typeof art, string, "left" | "right", string, number, numbe
   ["terminal", "13%", "right", "5%", 80, 6],
   ["branch", "21%", "left", "3%", 76, -8],
   ["graph", "29%", "right", "4%", 88, 5],
-  ["database", "38%", "left", "4%", 64, 9],
+  ["database", "38%", "left", "1%", 64, 9],
   ["bug", "47%", "right", "3%", 68, -14],
   ["code", "56%", "left", "3%", 72, 8],
   ["terminal", "65%", "right", "4%", 72, -7],
@@ -39,7 +39,7 @@ export default function Doodles() {
           strokeWidth="2.2"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className={`doodle absolute max-sm:scale-60 ${parseInt(offset) > 10 ? "max-lg:hidden" : ""}`}
+          className={`doodle absolute max-sm:scale-60 ${i < 3 ? "max-lg:hidden" : ""}`}
           style={{ top, [side]: offset, width: size, height: size, rotate: `${tilt}deg`, animationDelay: `${i * -0.7}s` }}
         >
           {art[name]}

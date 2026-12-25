@@ -18,10 +18,11 @@ const tabs = [
 ] as const;
 
 const stack = [
-  { name: "React Native", note: "Used at work" },
-  { name: "Expo", note: "Used at work" },
   { name: "TypeScript", note: "Used at work" },
+  { name: "React Native and Expo", note: "Used at work" },
   { name: "GraphQL and Apollo", note: "Used at work" },
+  { name: "React.js and Next.js", note: "Frontend" },
+  { name: "Node.js and MySQL", note: "Backend" },
   { name: "Kotlin", note: "Learning" },
 ];
 
@@ -82,9 +83,9 @@ export default function HeroPhone() {
                 {tab === "stack" && (
                   <>
                     <p className="font-display text-2xl font-bold">What I use</p>
-                    <ul className="mt-4 space-y-2">
+                    <ul className="mt-3 space-y-2">
                       {stack.map((item) => (
-                        <li key={item.name} className="rounded-xl bg-soft px-4 py-3">
+                        <li key={item.name} className="rounded-xl bg-soft px-4 py-2">
                           <p className="font-semibold">{item.name}</p>
                           <p className="text-xs text-muted">{item.note}</p>
                         </li>

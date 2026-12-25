@@ -6,7 +6,7 @@ export default function PocketXStudy() {
   return (
     <>
       <Block title="Product overview">
-        <p>PocketX is the ERP mobile application of Xeon Technology Limited. It covers HR, sales, purchase, order and supply chain operations in one app. I also support its internal HR users, particularly with attendance and employee data.</p>
+        <p>PocketX is the ERP application of Xeon Technology Limited. It covers HR, sales, purchase, order and supply chain operations in one app. I also support its internal HR users, particularly with attendance and employee data.</p>
         <p className="mt-3 text-muted">My role: Software Engineer.</p>
       </Block>
       <Block title="Business modules"><Chips items={pocketx.features} /></Block>

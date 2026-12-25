@@ -11,10 +11,9 @@ export default function Hero() {
     <section id="home" aria-labelledby="hero-heading" className="mx-auto grid min-h-[calc(100dvh-4rem)] max-w-6xl items-center gap-10 px-5 py-10 sm:px-8 lg:grid-cols-[1.4fr_1fr]">
       <Reveal>
         <p className="text-lg text-muted">Hi, I&apos;m {profile.name}.</p>
-        <h1 id="hero-heading" className="mt-4 font-display text-6xl font-bold leading-[0.92] tracking-tighter sm:text-8xl lg:text-[7.5rem]">
-          I make
-          <span className="block text-accent">mobile</span>
-          apps.
+        <h1 id="hero-heading" className="mt-4 font-display text-[3.5rem] font-bold leading-[0.95] tracking-tighter sm:text-8xl lg:text-[6.75rem]">
+          Software
+          <span className="block text-accent">engineer.</span>
         </h1>
         <p className="mt-8 max-w-md text-lg text-muted">{profile.intro}</p>
         <div className="mt-8 flex flex-wrap items-center gap-3">
