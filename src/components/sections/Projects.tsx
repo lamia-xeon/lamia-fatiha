@@ -1,5 +1,6 @@
 import Section from "@/components/ui/Section";
 import Reveal from "@/components/ui/Reveal";
+import NamedIcon from "@/components/ui/NamedIcon";
 import Button from "@/components/ui/Button";
 import Chips from "@/components/ui/Chips";
 import PhoneShowcase from "@/components/projects/PhoneShowcase";
@@ -26,7 +27,9 @@ export default function Projects() {
           </div>
           <ul aria-label="Business modules" className="self-center">
             {pocketx.features.map((module) => (
-              <li key={module} className="border-b border-line py-3 font-display text-xl font-medium last:border-0">{module}</li>
+              <li key={module} className="flex items-center gap-4 border-b border-line py-3 font-display text-xl font-medium last:border-0">
+                <NamedIcon name={module} className="size-5 text-accent" /> {module}
+              </li>
             ))}
           </ul>
         </article>
