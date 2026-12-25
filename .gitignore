@@ -7,3 +7,6 @@ out/
 *.tsbuildinfo
 next-env.d.ts
 .vercel/
+
+# Unpublished source images (may contain private data)
+screenshots-originals/

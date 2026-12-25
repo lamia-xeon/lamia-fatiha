@@ -1,10 +1,13 @@
+import PhoneFrame from "./PhoneFrame";
+
 export default function ProjectGallery({ title, images }: { title: string; images: string[] }) {
   return (
-    <ul className="flex snap-x gap-4 overflow-x-auto pb-4" tabIndex={0} aria-label={`${title} screenshots`}>
+    <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-4">
       {images.map((src, i) => (
-        <li key={src} className="shrink-0 snap-start">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={src} alt={`${title} screenshot ${i + 1}`} loading="lazy" className="h-[28rem] w-auto rounded-md border border-line" />
+        <li key={src}>
+          <a href={src} target="_blank" rel="noreferrer" aria-label={`Open ${title} screenshot ${i + 1}`} className="block transition duration-300 hover:-translate-y-2">
+            <PhoneFrame src={src} alt={`${title} screenshot ${i + 1}`} />
+          </a>
         </li>
       ))}
     </ul>

@@ -41,7 +41,13 @@ export default function ProjectDetails({ project, children }: { project: Project
         </div>
       </header>
       {images.length > 0 && (
-        <Block title="Screenshots"><ProjectGallery title={project.title} images={images} /></Block>
+        <section aria-labelledby="screenshots-heading" className="border-t border-line py-10">
+          <h2 id="screenshots-heading" className="mb-6 text-sm font-medium text-accent">Screenshots</h2>
+          <ProjectGallery title={project.title} images={images} />
+          {project.slug === "pocketx" && (
+            <p className="mt-6 text-sm text-muted">Business data and personal details are blurred.</p>
+          )}
+        </section>
       )}
       {children ?? (
         <>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import PhoneFrame from "./PhoneFrame";
 import { screenshotsFor } from "@/lib/screenshots";
 import { allProjects } from "@/data/projects";
 
@@ -18,18 +19,12 @@ export default function PhoneShowcase() {
         return (
           <li key={project.slug}>
             <Link href={`/projects/${project.slug}`} className="phone block" style={{ "--turn": poses[i % 4].turn, "--lift": poses[i % 4].lift } as React.CSSProperties}>
-              <span className="relative block aspect-[9/19] overflow-hidden rounded-[2rem] border-[6px] border-[#060b12] bg-gradient-to-b from-[#24456a] to-[#0f1c2b]">
-                <span aria-hidden className="absolute left-1/2 top-2 z-10 h-4 w-16 -translate-x-1/2 rounded-full bg-[#060b12]" />
-                {screen ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={screen} alt={`${project.title} screenshot`} loading="lazy" className="h-full w-full object-cover object-top" />
-                ) : (
-                  <span className="grid h-full place-content-center gap-2 p-4 text-center">
-                    <span className="font-display text-xl font-bold sm:text-2xl">{project.title}</span>
-                    <span className="text-xs opacity-70">Screenshot coming soon</span>
-                  </span>
-                )}
-              </span>
+              <PhoneFrame src={screen} alt={`${project.title} screenshot`}>
+                <span className="grid h-full place-content-center gap-2 p-4 text-center">
+                  <span className="font-display text-xl font-bold sm:text-2xl">{project.title}</span>
+                  <span className="text-xs opacity-70">Screenshot coming soon</span>
+                </span>
+              </PhoneFrame>
               <span className="mt-4 block text-center text-sm font-medium">{project.title}</span>
             </Link>
           </li>
