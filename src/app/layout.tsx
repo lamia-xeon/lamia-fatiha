@@ -3,6 +3,7 @@ import { Inter, Space_Grotesk } from "next/font/google";
 import { MotionConfig } from "motion/react";
 import Doodles from "@/components/ui/Doodles";
 import GridTrail from "@/components/ui/GridTrail";
+import ScrollToTop from "@/components/ui/ScrollToTop";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { profile, siteUrl } from "@/data/profile";
@@ -49,12 +50,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <MotionConfig reducedMotion="user">
           <Navbar />
-          <main id="main" className="relative isolate">
+          <main id="main" tabIndex={-1} className="relative isolate outline-none">
             <GridTrail />
             <Doodles />
             {children}
           </main>
           <Footer />
+          <ScrollToTop />
         </MotionConfig>
       </body>
     </html>

@@ -8,7 +8,8 @@
   --muted: #44566b;
   --line: #cfdae6;
   --accent: #245b8f;
-  --accent-glow: #3f8bd0;
+  --flow-from: #12365c;
+  --flow-to: #2f8fe0;
   --on-accent: #ffffff;
   --deep: #132437;
   --on-deep: #f2f6fb;
@@ -22,7 +23,8 @@
   --muted: #adbccd;
   --line: #2b3a4c;
   --accent: #93c2ee;
-  --accent-glow: #4a92dc;
+  --flow-from: #3580d8;
+  --flow-to: #d9ecff;
   --on-accent: #0b1119;
   --deep: #1f3853;
   --on-deep: #f2f6fb;
@@ -79,14 +81,14 @@ body {
 .doodle { animation: drift 7s ease-in-out infinite alternate; }
 @keyframes drift { to { translate: 0 -0.75rem; } }
 
-/* Slow gradient through the headline. The padding keeps the "g" and the full stop from being cut off. */
+/* Moving gradient through the headline. The padding keeps the "g" and the full stop from being cut off. */
 .flow-text {
   padding: 0 0.08em 0.2em 0;
   margin-bottom: -0.2em;
-  background: linear-gradient(90deg, var(--accent), var(--accent-glow), var(--accent)) 0 0 / 200% 100%;
+  background: linear-gradient(90deg, var(--flow-from), var(--flow-to), var(--flow-from)) 0 0 / 200% 100%;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: flow 8s linear infinite;
+  animation: flow 4.5s linear infinite;
 }
 @keyframes flow { to { background-position: -200% 0; } }
 

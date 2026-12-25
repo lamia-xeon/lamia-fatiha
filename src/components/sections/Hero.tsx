@@ -14,7 +14,7 @@ export default function Hero() {
         <p className="text-lg text-muted">Hi, I&apos;m {profile.name}.</p>
         <h1 id="hero-heading" className="mt-4 font-display text-[3.5rem] font-bold leading-[0.95] tracking-tighter sm:text-8xl lg:text-[6.75rem]">
           Software{" "}
-          <span className="block text-accent">engineer.</span>
+          <span className="flow-text block w-fit text-accent">engineer.</span>
         </h1>
         <p className="mt-8 max-w-md text-lg text-muted">{profile.intro}</p>
         <div className="mt-8 flex flex-wrap items-center gap-3">
