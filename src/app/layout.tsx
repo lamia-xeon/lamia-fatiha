@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import { MotionConfig } from "motion/react";
+import Doodles from "@/components/ui/Doodles";
+import GridTrail from "@/components/ui/GridTrail";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { profile, siteUrl } from "@/data/profile";
@@ -48,7 +50,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <MotionConfig reducedMotion="user">
           <Navbar />
-          <main id="main">{children}</main>
+          <main id="main" className="relative isolate">
+            <GridTrail />
+            <Doodles />
+            {children}
+          </main>
           <Footer />
         </MotionConfig>
       </body>

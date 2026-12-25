@@ -67,3 +67,12 @@ body {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Graph-paper background and floating doodles */
+body {
+  --grid: color-mix(in srgb, var(--accent) 10%, transparent);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 1.25rem 1.25rem;
+}
+.doodle { animation: drift 7s ease-in-out infinite alternate; }
+@keyframes drift { to { translate: 0 -0.75rem; } }
