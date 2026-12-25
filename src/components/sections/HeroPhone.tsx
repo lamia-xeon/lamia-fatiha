@@ -26,9 +26,9 @@ const stack = [
   { name: "Kotlin", note: "Learning" },
 ];
 
-const journey = [
-  { when: experience[0].period, what: experience[0].role, where: experience[0].company },
-  { when: experience[1].period, what: experience[1].role, where: experience[1].company },
+const journey: { when: string; what: string; where?: string }[] = [
+  { when: experience[0].period, what: experience[0].role },
+  { when: experience[1].period, what: experience[1].role },
   { when: education[0].period, what: "B.Sc. in CSE", where: "Patuakhali Science and Technology University" },
 ];
 
@@ -75,7 +75,7 @@ export default function HeroPhone() {
                       <Image src={photo} alt={`Portrait of ${profile.name}`} fill preload sizes="280px" className="object-cover object-top" />
                     </div>
                     <p className="mt-3 font-display text-2xl font-bold">{profile.name}</p>
-                    <p className="text-sm text-muted">Software Engineer, Xeon Technology Limited</p>
+                    <p className="text-sm text-muted">Software Engineer</p>
                     <p className="text-sm text-muted">{profile.location}</p>
                     <Link href="/#contact" className="mt-3 rounded-xl bg-accent py-2.5 text-center text-sm font-semibold text-on-accent">Say hello</Link>
                   </>
@@ -102,7 +102,7 @@ export default function HeroPhone() {
                           <span aria-hidden className="absolute -left-[1.45rem] top-1 size-3 rounded-full bg-accent" />
                           <p className="text-xs text-muted">{item.when}</p>
                           <p className="font-semibold">{item.what}</p>
-                          <p className="text-sm text-muted">{item.where}</p>
+                          {item.where && <p className="text-sm text-muted">{item.where}</p>}
                         </li>
                       ))}
                     </ol>

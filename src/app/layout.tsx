@@ -31,7 +31,6 @@ const person = {
   jobTitle: "Software Engineer",
   url: siteUrl,
   sameAs: [profile.github, profile.linkedin],
-  worksFor: { "@type": "Organization", name: "Xeon Technology Limited" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

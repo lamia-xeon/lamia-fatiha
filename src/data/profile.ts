@@ -6,9 +6,9 @@ export const profile = {
   github: "https://github.com/lamia-xeon",
   linkedin: "https://www.linkedin.com/in/lamia-fatiha/",
   intro:
-    "I work at Xeon Technology Limited, where I build and maintain applications with TypeScript, React Native and GraphQL, from the interface to API integration and release.",
+    "Software Engineer with experience building and maintaining production applications using React Native, Expo and TypeScript.",
   about: [
-    "I'm a software engineer working mainly on PocketX, an ERP application covering HR, sales, purchase, order and supply chain operations.",
+    "I'm a software engineer working mainly on business applications, in areas such as HR, sales, purchasing and supply chain.",
     "My work includes building reusable UI components, integrating GraphQL APIs with Apollo Client, adding role-based access and location-based features, fixing production issues and preparing releases.",
     "My wider skills include React.js and Next.js on the frontend, and Node.js, Prisma and MySQL on the backend. In my own time I have published learning games for children on Google Play.",
   ],

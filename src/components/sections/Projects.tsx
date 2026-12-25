@@ -15,7 +15,7 @@ export default function Projects() {
       <Reveal className="mt-3">
         <article className="grid gap-8 rounded-lg bg-surface p-7 sm:p-10 lg:grid-cols-[1.5fr_1fr]">
           <div>
-            <p className="text-sm text-muted">Work project · Xeon Technology Limited</p>
+            <p className="text-sm text-muted">Work project</p>
             <h3 className="mt-2 font-display text-4xl font-bold tracking-tight">{pocketx.title}</h3>
             <p className="mt-4 max-w-xl text-lg text-muted">{pocketx.summary}</p>
             <div className="mt-6"><Chips items={pocketx.stack} /></div>
