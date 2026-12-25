@@ -8,6 +8,7 @@
   --muted: #44566b;
   --line: #cfdae6;
   --accent: #245b8f;
+  --accent-glow: #3f8bd0;
   --on-accent: #ffffff;
   --deep: #132437;
   --on-deep: #f2f6fb;
@@ -21,6 +22,7 @@
   --muted: #adbccd;
   --line: #2b3a4c;
   --accent: #93c2ee;
+  --accent-glow: #4a92dc;
   --on-accent: #0b1119;
   --deep: #1f3853;
   --on-deep: #f2f6fb;
@@ -42,7 +44,7 @@
   --font-display: var(--font-heading), system-ui, sans-serif;
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+html { scrollbar-gutter: stable; scroll-behavior: smooth; scroll-padding-top: 5rem; }
 body {
   background: var(--bg);
   color: var(--ink);
@@ -76,3 +78,17 @@ body {
 }
 .doodle { animation: drift 7s ease-in-out infinite alternate; }
 @keyframes drift { to { translate: 0 -0.75rem; } }
+
+/* Slow gradient through the headline. The padding keeps the "g" and the full stop from being cut off. */
+.flow-text {
+  padding: 0 0.08em 0.2em 0;
+  margin-bottom: -0.2em;
+  background: linear-gradient(90deg, var(--accent), var(--accent-glow), var(--accent)) 0 0 / 200% 100%;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: flow 8s linear infinite;
+}
+@keyframes flow { to { background-position: -200% 0; } }
+
+/* Screenshot strip */
+.strip { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }

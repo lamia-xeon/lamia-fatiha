@@ -1,61 +1,100 @@
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { FaGooglePlay } from "react-icons/fa6";
 import Button from "@/components/ui/Button";
-import Chips from "@/components/ui/Chips";
+import Reveal from "@/components/ui/Reveal";
+import { CheckList, DetailCard, IconList, TechCard } from "./DetailCard";
+import PhoneFrame from "./PhoneFrame";
 import ProjectGallery from "./ProjectGallery";
+import { allProjects, pocketx } from "@/data/projects";
 import { screenshotsFor } from "@/lib/screenshots";
 import type { Project } from "@/types";
 
-export function Block({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section className="grid gap-4 border-t border-line py-10 md:grid-cols-[1fr_2.5fr] md:gap-8">
-      <h2 className="text-sm font-medium text-accent">{title}</h2>
-      <div>{children}</div>
-    </section>
-  );
-}
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
-export function List({ items }: { items: string[] }) {
-  return (
-    <ul className="list-disc space-y-2 pl-5 marker:text-accent">
-      {items.map((item) => <li key={item}>{item}</li>)}
-    </ul>
-  );
-}
+// The first screenshot stands in the middle, the next two lean in from the sides.
+const poses = [
+  { place: "order-2 z-10 w-[40%]", turn: "0deg", lift: "0rem" },
+  { place: "order-1 -mr-[2%] w-[32%]", turn: "22deg", lift: "3.5rem" },
+  { place: "order-3 -ml-[2%] w-[32%]", turn: "-22deg", lift: "3.5rem" },
+];
 
 export default function ProjectDetails({ project, children }: { project: Project; children?: React.ReactNode }) {
   const images = screenshotsFor(project.slug);
+  const next = allProjects[(allProjects.findIndex((p) => p.slug === project.slug) + 1) % allProjects.length];
+  const facts = [
+    { label: "Platform", value: project.platform },
+    { label: "Status", value: project.status },
+    ...(project.audience ? [{ label: "Made for", value: project.audience }] : []),
+  ];
+
   return (
-    <article className="mx-auto max-w-5xl px-5 py-14 sm:px-8">
+    <article className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
       <Link href="/#projects" className="inline-flex items-center gap-2 text-sm text-muted hover:text-accent">
         <ArrowLeft className="size-4" aria-hidden /> All projects
       </Link>
-      <header className="py-10">
-        <p className="text-sm font-medium text-accent">{project.category}</p>
-        <h1 className="mt-3 font-display text-4xl font-bold tracking-tighter sm:text-6xl">{project.title}</h1>
-        <p className="mt-3 text-muted">{[project.platform, project.status, project.audience].filter(Boolean).join(" · ")}</p>
-        <p className="mt-6 max-w-2xl text-lg">{project.summary}</p>
-        <div className="mt-8">
-          <Button href={project.playUrl}><FaGooglePlay aria-hidden /> View on Google Play</Button>
+
+      <header className="grid items-center gap-10 py-8 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
+        <div>
+          <div className="flex items-center gap-4">
+            {project.slug !== pocketx.slug && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={`${basePath}/images/icons/${project.slug}.png`} alt="" width={56} height={56} className="size-14 rounded-lg" />
+            )}
+            <p className="font-medium text-accent">{project.category}</p>
+          </div>
+          <h1 className="mt-5 font-display text-5xl font-bold tracking-tighter sm:text-7xl">{project.title}</h1>
+          <p className="mt-5 max-w-xl text-lg text-muted">{project.summary}</p>
+          <div className="mt-8">
+            <Button href={project.playUrl}><FaGooglePlay aria-hidden /> View on Google Play</Button>
+          </div>
+          <dl className="mt-10 flex flex-wrap gap-x-10 gap-y-4 border-t border-line pt-6">
+            {facts.map((fact) => (
+              <div key={fact.label}>
+                <dt className="text-sm text-muted">{fact.label}</dt>
+                <dd className="mt-1 font-medium">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
+        {images.length > 0 && (
+          <div aria-hidden className="phones flex h-80 justify-center overflow-hidden rounded-lg bg-deep pt-8 sm:h-[30rem] sm:pt-10">
+            {images.slice(0, 3).map((src, i) => (
+              <div key={src} className={`shrink-0 ${poses[i].place}`}>
+                <div className="phone" style={{ "--turn": poses[i].turn, "--lift": poses[i].lift } as React.CSSProperties}>
+                  <PhoneFrame src={src} alt="" eager />
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </header>
+
+      <div className="grid gap-3 lg:grid-cols-6">
+        {children ?? (
+          <>
+            <DetailCard title="Highlights" className="lg:col-span-2"><CheckList items={project.highlights} /></DetailCard>
+            <DetailCard title="Features" className="lg:col-span-4">
+              <IconList items={project.features.filter((f) => !project.highlights.includes(f))} className="sm:grid-cols-2" />
+            </DetailCard>
+          </>
+        )}
+        {project.stack.length > 0 && <TechCard items={project.stack} />}
+      </div>
+
       {images.length > 0 && (
-        <section aria-labelledby="screenshots-heading" className="border-t border-line py-10">
-          <h2 id="screenshots-heading" className="mb-6 text-sm font-medium text-accent">Screenshots</h2>
-          <ProjectGallery title={project.title} images={images} />
-          {project.slug === "pocketx" && (
-            <p className="mt-6 text-sm text-muted">Business data and personal details are blurred.</p>
-          )}
-        </section>
+        <ProjectGallery title={project.title} images={images} />
       )}
-      {children ?? (
-        <>
-          <Block title="Highlights"><List items={project.highlights} /></Block>
-          <Block title="Key features"><Chips items={project.features} /></Block>
-          {project.stack.length > 0 && <Block title="Technology"><Chips items={project.stack} /></Block>}
-        </>
-      )}
+
+      <Reveal>
+        <Link href={`/projects/${next.slug}`} className="group flex items-center justify-between gap-6 rounded-lg bg-surface p-7 transition hover:bg-soft sm:p-10">
+          <span>
+            <span className="block text-sm text-muted">Next project</span>
+            <span className="mt-1 block font-display text-3xl font-bold tracking-tight sm:text-5xl">{next.title}</span>
+          </span>
+          <ArrowRight className="size-8 shrink-0 text-accent transition group-hover:translate-x-2" aria-hidden />
+        </Link>
+      </Reveal>
     </article>
   );
 }

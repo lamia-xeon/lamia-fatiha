@@ -54,7 +54,7 @@ export const games: Project[] = [
     summary:
       "An offline early-learning game that introduces children to letters and spelling through five interactive mini-games.",
     highlights: ["Plays offline", "Voice guidance", "Reward system"],
-    features: ["Five learning mini-games", "Letters and spelling activities", "Voice guidance", "Reward system", "Offline gameplay"],
+    features: ["Five learning mini-games", "Letters and spelling activities", "Voice guidance", "Reward system"],
     stack: ["React Native", "Expo", "TypeScript"],
     playUrl: play("com.xeon.popandlearn"),
   },

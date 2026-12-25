@@ -39,7 +39,7 @@ export default function Doodles() {
           strokeWidth="2.2"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className={`doodle absolute max-sm:scale-60 ${i < 3 ? "max-lg:hidden" : ""}`}
+          className={`doodle absolute max-sm:scale-60 ${i < 3 ? "max-lg:hidden" : i < 5 ? "max-sm:hidden" : ""}`}
           style={{ top, [side]: offset, width: size, height: size, rotate: `${tilt}deg`, animationDelay: `${i * -0.7}s` }}
         >
           {art[name]}
