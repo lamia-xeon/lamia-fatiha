@@ -13,7 +13,7 @@ export default function ThemeToggle() {
   }
 
   return (
-    <button type="button" onClick={toggle} aria-label="Switch colour theme" className="grid size-10 cursor-pointer place-items-center rounded-md border border-line hover:border-accent">
+    <button type="button" onClick={toggle} aria-label="Switch colour theme" className="grid size-10 cursor-pointer place-items-center rounded-md bg-soft hover:opacity-80">
       <Moon className="size-4 dark-hidden" aria-hidden />
       <Sun className="size-4 light-hidden" aria-hidden />
     </button>

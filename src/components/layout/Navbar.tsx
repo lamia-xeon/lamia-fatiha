@@ -56,14 +56,14 @@ export default function Navbar() {
     ));
 
   return (
-    <header className="sticky top-0 z-40 px-3 py-3 sm:px-5">
-      <div className="glass mx-auto max-w-6xl rounded-lg">
-        <nav aria-label="Main" className="flex h-14 items-center justify-between pl-5 pr-2">
-          <Link href="/#home" className="text-lg font-semibold">{profile.name}</Link>
+    <header className="sticky top-0 z-40 bg-bg/90 backdrop-blur">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <nav aria-label="Main" className="flex h-16 items-center justify-between">
+          <Link href="/#home" className="font-display text-xl font-bold tracking-tight">{profile.name}</Link>
           <ul className="hidden lg:flex">{links("pill-desktop")}</ul>
           <div className="flex items-center gap-2">
             <ThemeToggle />
-            <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu" aria-label="Menu" className="grid size-10 cursor-pointer place-items-center rounded-md border border-line lg:hidden">
+            <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu" aria-label="Menu" className="grid size-10 cursor-pointer place-items-center rounded-md bg-soft lg:hidden">
               {open ? <X className="size-4" aria-hidden /> : <Menu className="size-4" aria-hidden />}
             </button>
           </div>

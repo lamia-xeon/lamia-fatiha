@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Space_Grotesk } from "next/font/google";
 import { MotionConfig } from "motion/react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import ScrollProgress from "@/components/ui/ScrollProgress";
 import { profile, siteUrl } from "@/data/profile";
 import "./globals.css";
 
 const body = Inter({ subsets: ["latin"], variable: "--font-body" });
+const heading = Space_Grotesk({ subsets: ["latin"], variable: "--font-heading" });
 
 const title = `${profile.name} — Software Engineer`;
 
@@ -34,7 +34,7 @@ const person = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${body.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${body.variable} ${heading.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <noscript>
@@ -47,7 +47,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <MotionConfig reducedMotion="user">
-          <ScrollProgress />
           <Navbar />
           <main id="main">{children}</main>
           <Footer />

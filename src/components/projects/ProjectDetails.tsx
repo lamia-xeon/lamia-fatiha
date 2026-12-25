@@ -33,7 +33,7 @@ export default function ProjectDetails({ project, children }: { project: Project
       </Link>
       <header className="py-10">
         <p className="text-sm font-medium text-accent">{project.category}</p>
-        <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">{project.title}</h1>
+        <h1 className="mt-3 font-display text-4xl font-bold tracking-tighter sm:text-6xl">{project.title}</h1>
         <p className="mt-3 text-muted">{[project.platform, project.status, project.audience].filter(Boolean).join(" · ")}</p>
         <p className="mt-6 max-w-2xl text-lg">{project.summary}</p>
         <div className="mt-8">
